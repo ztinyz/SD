@@ -1,0 +1,23 @@
+<h2 mat-dialog-title>{{ data.title }}</h2>
+
+<mat-dialog-content>
+  <p class="hint">Uses PATCH — only this field is sent to the server.</p>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ data.label }}</mat-label>
+      <input matInput formControlName="value" autocomplete="off" />
+      @if (form.controls.value.hasError('required')) {
+        <mat-error>Required.</mat-error>
+      } @else if (form.controls.value.hasError('minlength')) {
+        <mat-error>At least {{ data.minLength }} characters.</mat-error>
+      } @else if (form.controls.value.hasError('maxlength')) {
+        <mat-error>At most {{ data.maxLength }} characters.</mat-error>
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()">Cancel</button>
+  <button mat-flat-button color="primary" type="button" (click)="submit()">Save</button>
+</mat-dialog-actions>

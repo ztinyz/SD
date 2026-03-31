@@ -1,0 +1,36 @@
+<h2 mat-dialog-title>{{ data.title }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" id="meeting-form" (ngSubmit)="submit()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" autocomplete="off" />
+      @if (form.controls.name.hasError('required')) {
+        <mat-error>Name is required.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Start time</mat-label>
+      <input matInput type="time" formControlName="startTime" />
+      @if (form.controls.startTime.hasError('required')) {
+        <mat-error>Start time is required.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>End time</mat-label>
+      <input matInput type="time" formControlName="endTime" />
+      @if (form.controls.endTime.hasError('required')) {
+        <mat-error>End time is required.</mat-error>
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()">Cancel</button>
+  <button mat-flat-button type="submit" form="meeting-form">
+    {{ data.submitLabel ?? 'Submit' }}
+  </button>
+</mat-dialog-actions>

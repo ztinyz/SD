@@ -1,0 +1,51 @@
+.content {
+  max-width: 1000px;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+
+.search-section,
+.person-info,
+.connections-section {
+  margin-bottom: 24px;
+}
+
+.search-form {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.email-field {
+  width: min(460px, 100%);
+}
+
+.connections-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.connections-table {
+  width: 100%;
+}
+
+.manager-note {
+  margin: 0 0 12px;
+  color: #b71c1c;
+  font-weight: 500;
+}
+
+.status-message {
+  font-weight: 500;
+  color: #2e7d32;
+}
+
+.status-message.error {
+  color: #b71c1c;
+  word-break: break-word;
+}

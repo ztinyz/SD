@@ -1,0 +1,84 @@
+<mat-toolbar color="primary">
+  <span>Person-Machinery Connections</span>
+</mat-toolbar>
+
+<main class="content">
+  <section class="search-section">
+    <h1>Find Person By Email</h1>
+    <form [formGroup]="emailForm" (ngSubmit)="searchByEmail()" class="search-form">
+      <mat-form-field appearance="outline" class="email-field">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" placeholder="person@example.com" />
+        @if (emailForm.controls.email.hasError('required')) {
+          <mat-error>Email is required.</mat-error>
+        } @else if (emailForm.controls.email.hasError('email')) {
+          <mat-error>Enter a valid email.</mat-error>
+        }
+      </mat-form-field>
+
+      <button mat-flat-button type="submit" [disabled]="isLoading()">
+        {{ isLoading() ? 'Searching...' : 'Search' }}
+      </button>
+    </form>
+  </section>
+
+  @if (person()) {
+    <section class="person-info">
+      <h2>Person Details</h2>
+      <p><strong>Name:</strong> {{ person()!.name }}</p>
+      <p><strong>Email:</strong> {{ person()!.email }}</p>
+      <p><strong>Type:</strong> {{ person()!.type }}</p>
+    </section>
+
+    <section class="connections-section">
+      <div class="connections-header">
+        <h2>Machinery Connections</h2>
+        <button mat-flat-button (click)="linkSelectedMachinery()" [disabled]="isLinking() || !isWorker()">
+          {{ isLinking() ? 'Saving...' : 'Link Selected Machinery' }}
+        </button>
+      </div>
+      @if (!isWorker()) {
+        <p class="manager-note">Managers cannot be linked to machinery.</p>
+      }
+
+      <table mat-table [dataSource]="allMachinery()" class="connections-table">
+        <ng-container matColumnDef="selected">
+          <th mat-header-cell *matHeaderCellDef>Select</th>
+          <td mat-cell *matCellDef="let machinery">
+            <mat-checkbox
+              [checked]="isSelected(machinery.id)"
+              (change)="toggleMachinery(machinery.id, $event.checked)"
+            ></mat-checkbox>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="type">
+          <th mat-header-cell *matHeaderCellDef>Type</th>
+          <td mat-cell *matCellDef="let machinery">{{ machinery.type }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="brand">
+          <th mat-header-cell *matHeaderCellDef>Brand</th>
+          <td mat-cell *matCellDef="let machinery">{{ machinery.brand }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="model">
+          <th mat-header-cell *matHeaderCellDef>Model</th>
+          <td mat-cell *matCellDef="let machinery">{{ machinery.model }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="output">
+          <th mat-header-cell *matHeaderCellDef>Output</th>
+          <td mat-cell *matCellDef="let machinery">{{ machinery.output }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </section>
+  }
+
+  @if (message()) {
+    <p class="status-message" [class.error]="hasError()">{{ message() }}</p>
+  }
+</main>
